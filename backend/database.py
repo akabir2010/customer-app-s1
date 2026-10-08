@@ -1,3 +1,4 @@
+# Database utility functions for managing customer records in a PostgreSQL database.
 import os
 from pathlib import Path
 
