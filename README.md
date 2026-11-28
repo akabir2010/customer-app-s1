@@ -2,6 +2,8 @@
 
 A simple app to manage customers. You can add, view, edit, and delete customer information.
 
+![Customer App Screenshot](./Customer-app-s1.PNG)
+
 ## Before You Start
 
 Make sure you have installed:
