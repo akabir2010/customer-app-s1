@@ -1,49 +1,62 @@
-# CustomerDesk
+# Customer Management App
 
-A simple customer management application with a React frontend and a FastAPI + PostgreSQL backend. The API uses psycopg with parameterized native SQL; it does not use an ORM.
+A simple app to manage customers. You can add, view, edit, and delete customer information.
 
-## Project structure
+## Before You Start
 
-```
-backend/
-  main.py
-  database.py
-  schemas.py
-  requirements.txt
-  .env
-frontend/
-  src/
-```
+Make sure you have installed:
+- **Python** (download from python.org)
+- **Node.js** (download from nodejs.org)
+- **PostgreSQL** (download from postgresql.org)
 
-## Backend
+## Step-by-Step Setup
 
-PostgreSQL must be installed and running. Create the database once:
+### 1. Set Up the Database
 
-```sql
-CREATE DATABASE customerdb;
-```
+1. Open PostgreSQL (pgAdmin or command line)
+2. Create a new database:
+   ```
+   CREATE DATABASE customerdb;
+   ```
 
-Set your PostgreSQL credentials in `backend/.env` (use `backend/.env.example` as a template if needed). The `customers` table is created automatically when the API starts.
+### 2. Set Up the Backend (Server)
 
-From the project root, install and start the API:
+1. Open a terminal and go to the `backend` folder:
+   ```
+   cd backend
+   ```
+2. Create a file named `.env` in this folder with your PostgreSQL username and password:
+   ```
+   DATABASE_URL=postgresql://username:password@localhost/customerdb
+   ```
+3. Run these commands one by one:
+   ```
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   python -m uvicorn main:app --reload
+   ```
+4. When you see "Application startup complete", the backend is running. You can visit http://127.0.0.1:8000/docs to test the API.
 
-```powershell
-.\backend\.venv\Scripts\python -m pip install -r backend\requirements.txt
-.\backend\.venv\Scripts\python -m uvicorn main:app --app-dir backend --reload
-```
+### 3. Set Up the Frontend (Website)
 
-If you do not already have a virtual environment, create one with `python -m venv backend\.venv` from the project root first. API docs are at http://127.0.0.1:8000/docs.
+1. Open another terminal in the `frontend` folder
+2. Run these commands:
+   ```
+   npm install
+   npm run dev
+   ```
+3. Open the link shown (usually http://localhost:5173)
 
-## Frontend
+## How to Use
 
-In a second terminal:
+- **Add Customer**: Click "Add New" and fill in first name, last name, and email
+- **View**: See all customers in the list
+- **Edit**: Click the edit button next to a customer
+- **Delete**: Click the delete button to remove a customer
 
-```powershell
-cd frontend
-npm install
-npm run dev
-```
+## Troubleshooting
 
-Open the Vite URL shown in the terminal (usually http://localhost:5173). The development server proxies `/api` requests to the backend.
-
-The UI supports customer creation, listing, search, editing, and deletion. First name, last name, and valid email are required.
+- If the backend won't start, make sure PostgreSQL is running
+- If npm commands don't work, make sure Node.js is installed (run `node --version` to check)
+- If you get a "port already in use" error, another app is using that port. Close other terminals and try again
